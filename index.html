@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSUN Campus Map Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <span class="eyebrow">CALIFORNIA STATE UNIVERSITY, NORTHRIDGE</span>
+            <h1>CSUN Campus Map Quiz</h1>
+            <p>How well do you know your campus?</p>
+        </div>
+    </header>
+    <main>
+        <section class="stats" aria-label="Game statistics">
+            <div><span>Question</span><strong id="progress">0 / 5</strong></div>
+            <div><span>Correct</span><strong id="score">0</strong></div>
+            <div><span>Time</span><strong id="timer">00:00</strong></div>
+            <div><span>High score</span><strong id="high-score">—</strong></div>
+        </section>
+        <div class="game-layout">
+            <section class="panel quiz-panel">
+                <h2>Find the building</h2>
+                <p class="instructions">Double-click the location of the requested building. You have one guess per question.</p>
+                <div class="question-box">
+                    <span id="question-label">GET READY</span>
+                    <h3 id="question">Loading campus map…</h3>
+                </div>
+                <p id="feedback" role="status" aria-live="polite">The quiz will begin when the map loads.</p>
+                <h3 class="history-title">Your answers</h3>
+                <ol id="history"></ol>
+                <div id="results" hidden>
+                    <h3>Quiz complete!</h3>
+                    <p id="final-score"></p>
+                    <p id="final-time"></p>
+                </div>
+                <button id="restart" type="button" disabled>Restart quiz</button>
+            </section>
+            <section class="panel map-panel" aria-label="CSUN campus map">
+                <div id="map"></div>
+                <div class="legend"><span><i class="green"></i> Correct</span><span><i class="red"></i> Incorrect</span><span>Building labels hidden</span></div>
+            </section>
+        </div>
+        <footer>CSUN Campus Map Quiz · JavaScript Project 4</footer>
+    </main>
+    <script src="script.js"></script>
+    <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA0M6mRd9ozGVxElGVkShj3_bPV2qp6nD4&callback=initMap&loading=async"></script>
+</body>
+</html>
