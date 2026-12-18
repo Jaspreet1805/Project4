@@ -1,4 +1,12 @@
-* { box-sizing: border-box; }
+
+/* General */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Requirement 22: Accessibility */
+
 body {
     margin: 0;
     background: #f4f3f1;
@@ -6,53 +14,342 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.5;
 }
-header { background: #b50932; color: white; padding: 25px 24px; border-bottom: 5px solid #870822; }
-.header-content { max-width: 1160px; margin: auto; }
-.eyebrow { font-size: 11px; font-weight: bold; letter-spacing: 1.6px; }
-h1 { font-size: clamp(27px, 4vw, 39px); margin: 6px 0; line-height: 1.15; }
-header p { margin: 0; color: #ffe4e9; }
-main { max-width: 1208px; margin: auto; padding: 24px; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
-.stats div { background: white; border: 1px solid #dedbd8; border-radius: 8px; padding: 12px 16px; }
-.stats span { display: block; color: #666; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
-.stats strong { font-size: 24px; font-variant-numeric: tabular-nums; }
-.game-layout { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 18px; align-items: start; }
-.panel { background: white; border: 1px solid #dedbd8; border-radius: 10px; overflow: hidden; }
-.quiz-panel { padding: 22px; min-height: 610px; }
-h2 { margin: 0; font-size: 23px; }
-.instructions { font-size: 14px; color: #666; margin: 8px 0 20px; }
-.question-box { background: #f9eef0; padding: 16px; border-left: 4px solid #b50932; border-radius: 4px; }
-#question-label { font-size: 11px; color: #9a1230; font-weight: bold; letter-spacing: 1px; }
-#question { font-size: 21px; margin: 5px 0 0; line-height: 1.25; }
-#feedback { min-height: 48px; font-size: 14px; font-weight: bold; margin: 14px 0; }
-.correct { color: #166534; }
-.incorrect { color: #b91c1c; }
-.history-title { font-size: 16px; margin: 10px 0; }
-#history { padding-left: 23px; margin: 0 0 18px; font-size: 14px; }
-#history li { padding: 7px 0; border-bottom: 1px solid #eee; }
-#history li span { display: block; font-size: 12px; font-weight: bold; }
-#results { border-top: 2px solid #b50932; padding: 10px 0; margin-top: 14px; }
-#results h3, #results p { margin: 5px 0; }
-#final-score { font-size: 20px; font-weight: bold; }
-button { width: 100%; border: 0; border-radius: 6px; padding: 12px 15px; color: white; background: #b50932; font-size: 14px; font-weight: bold; cursor: pointer; }
-button:hover:not(:disabled) { background: #870822; }
-button:disabled { background: #aaa; cursor: default; }
-button:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
-#map { width: 100%; height: 565px; background: #e5e3df; }
-.legend { display: flex; flex-wrap: wrap; gap: 18px; padding: 12px 16px; font-size: 12px; color: #555; }
-.legend span { display: flex; align-items: center; gap: 6px; }
-.legend i { display: inline-block; width: 13px; height: 13px; border: 2px solid; }
-.legend .green { background: #bbf7d0; border-color: #16803d; }
-.legend .red { background: #fecaca; border-color: #dc2626; }
-footer { text-align: center; color: #666; font-size: 12px; margin: 20px 0 0; }
-/* Replay a small feedback animation for every guess. */
-.flash { animation: appear .3s ease-out; }
-@keyframes appear { from { opacity: .3; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+
+
+/* Header */
+
+header {
+    background: #b50932;
+    color: white;
+    padding: 25px 24px;
+    border-bottom: 5px solid #870822;
+}
+
+.header-content {
+    max-width: 1160px;
+    margin: auto;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.6px;
+}
+
+h1 {
+    font-size: clamp(27px, 4vw, 39px);
+    margin: 6px 0;
+    line-height: 1.15;
+}
+
+header p {
+    margin: 0;
+    color: #ffe4e9;
+}
+
+
+/* Main layout */
+
+main {
+    max-width: 1208px;
+    margin: auto;
+    padding: 24px;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #dedbd8;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.quiz-panel {
+    padding: 22px;
+    min-height: 610px;
+}
+
+
+/* Stats */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stats div {
+    background: white;
+    border: 1px solid #dedbd8;
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+
+.stats span {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stats strong {
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Instructions */
+
+h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.instructions {
+    font-size: 14px;
+    color: #666;
+    margin: 8px 0 20px;
+}
+
+.question-box {
+    background: #f9eef0;
+    padding: 16px;
+    border-left: 4px solid #b50932;
+    border-radius: 4px;
+}
+
+#question-label {
+    font-size: 11px;
+    color: #9a1230;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#question {
+    font-size: 21px;
+    margin: 5px 0 0;
+    line-height: 1.25;
+}
+
+
+/*Requirement 21: Visual Feedback Design*/
+
+/* Styles the feedback message after each guess. */
+
+#feedback {
+    min-height: 48px;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 14px 0;
+}
+
+/* Green text indicates a correct answer. */
+
+.correct {
+    color: #166534;
+}
+
+/* Red text indicates an incorrect answer. */
+
+.incorrect {
+    color: #b91c1c;
+}
+
+
+/*Answer History */
+
+.history-title {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+#history {
+    padding-left: 23px;
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+
+#history li {
+    padding: 7px 0;
+    border-bottom: 1px solid #eee;
+}
+
+#history li span {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/*Final Results*/
+
+#results {
+    border-top: 2px solid #b50932;
+    padding: 10px 0;
+    margin-top: 14px;
+}
+
+#results h3,
+#results p {
+    margin: 5px 0;
+}
+
+#final-score {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/*Button Styling*/
+
+button {
+    width: 100%;
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 15px;
+    color: white;
+    background: #b50932;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #870822;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: default;
+}
+
+
+/*Requirement 22: Accessibility*/
+
+/* Makes buttons visible during keyboard navigation. */
+
+button:focus-visible {
+    outline: 3px solid #222;
+    outline-offset: 3px;
+}
+
+
+/* Maps */
+
+#map {
+    width: 100%;
+    height: 565px;
+    background: #e5e3df;
+}
+
+
+
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #555;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend i {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 2px solid;
+}
+
+.legend .green {
+    background: #bbf7d0;
+    border-color: #16803d;
+}
+
+.legend .red {
+    background: #fecaca;
+    border-color: #dc2626;
+}
+
+
+/* Footer*/
+
+footer {
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    margin: 20px 0 0;
+}
+
+
+/* Feedback*/
+
+/* Replays a small animation after every guess. */
+
+/*Requirement 21: Visual Feedback Design*/
+
+.flash {
+    animation: appear 0.3s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0.3;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 22 Accessibility: Reduced Motion */
+
+/* Disables animation for users who prefer reduced motion. */
+
+@media (prefers-reduced-motion: reduce) {
+    .flash {
+        animation: none;
+    }
+}
+
+
+/* Responsive */
+
 @media (max-width: 760px) {
-    main { padding: 14px; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .game-layout { grid-template-columns: 1fr; }
-    .quiz-panel { min-height: 0; }
-    #map { height: 510px; }
+    main {
+        padding: 14px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-panel {
+        min-height: 0;
+    }
+
+    #map {
+        height: 510px;
+    }
 }
